@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="dish" aria-hidden="true"><span></span></div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="sub">Protocols that record no token yet, ranked by the value a launch would imply today — and exactly how to farm each one.</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="method">
+  <strong>How the value is derived:</strong>
+  implied value = TVL × peer multiple × growth × maturity × chain breadth.
+  The peer multiple is the median market-cap/TVL of same-category protocols in this snapshot whose token already trades —
+  no hardcoded names. Growth uses 7-day TVL change; maturity rewards years run with no token recorded.
+  A protocol "records no token" in DefiLlama data; that is not proof none exists.
+</section>
+
+<section class="controls">
+  <input id="q" type="search" placeholder="Search protocol, category or chain…" aria-label="Search">
+  <select id="cat" aria-label="Category"></select>
+  <select id="chain" aria-label="Chain"></select>
+  <select id="tier" aria-label="Tier">
+    <option value="">All tiers</option><option>S</option><option>A</option><option>B</option><option>C</option>
+  </select>
+  <label class="toggle"><input type="checkbox" id="watchOnly"> Watchlist only</label>
+  <span id="count" class="count"></span>
+</section>
+
+<main class="layout">
+  <div class="boardWrap">
+    <table id="board">
+      <thead><tr>
+        <th data-k="rank">#</th><th data-k="name">Protocol</th><th data-k="category">Category</th>
+        <th data-k="tvl_usd" class="num">TVL</th><th data-k="change_7d" class="num">7d</th>
+        <th data-k="multiple" class="num">Peer ×</th>
+        <th data-k="implied_value_usd" class="num">Implied value</th>
+        <th data-k="score" class="num">Radar score</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="foot">Click any row for its farm plan. Ranks are the model's claim; sorting the page never changes them.</p>
+  </div>
+  <aside id="detail" class="detail"></aside>
+</main>
+
+<section class="traded">
+  <h2>Already trading — the peer set behind the multiples</h2>
+  <p>These protocols' tokens already trade, so they are not farm targets here; their market-cap/TVL ratios calibrate every implied value above.</p>
+  <div id="tradedGrid" class="tradedGrid"></div>
+</section>
+
+<footer>Snapshot data: DefiLlama via make.fun's sealed snapshot. Implied values are this radar's own estimates, not predictions that a token will launch.</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,3 +1,4 @@
+[![reward](https://make.fun/badge/token-radar-01/lidandan12138-bit/token-launch-radar/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
 # Token Launch Radar
 
 A make.fun bounty entry (`token-radar-01`): protocols that record no token
